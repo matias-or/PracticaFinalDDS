@@ -111,9 +111,40 @@ obtenerCapitulosPromise().then((capitulos) => {
 });
 */
 
-// ASYNC/AWAIT Y LOGICA DE ENDPOINT (puente al backend)
+// ASYNC/AWAIT Y LOGICA DE ENDPOINT (puente al backend) -------------------------------------
+
+const query = {};
 
 async function getCapitulos(query) {
   try {
-  } catch (error) {}
+    const capitulos = await obtenerCapitulosPromise();
+    if (query.temporada) {
+      const capitulosFiltrados = capitulos.filter(
+        (capitulos) => capitulos.temporada === query.temporada,
+      );
+      if (capitulosFiltrados.length > 0) {
+        return capitulosFiltrados;
+      } else {
+        throw new Error("no se encontraros capitulos de esos filtros");
+      }
+    } else if (query.minRating) {
+      const capitulosFiltrados = capitulos.filter(
+        (capitulos) => capitulos.rating >= query.minRating,
+      );
+      if (capitulosFiltrados.length > 0) {
+        return capitulosFiltrados;
+      } else {
+        throw new Error("no se encontraros capitulos con esos filtros");
+      }
+    }
+  } catch (error) {
+    throw console.error(error.message);
+  }
 }
+
+getCapitulos(query).then((capitulos) => {
+  capitulos.forEach((capitulo) => {
+    console.log(capitulo);
+  });
+});
+// ------------------------------------------------------------------------------------------
