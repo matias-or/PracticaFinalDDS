@@ -24,7 +24,7 @@ app.get("/api/envios", async (req, res, next) => {
     if (typeof direccion === "string") where.direccion = direccion;
 
     const envios = await Envio.findAll({ 
-        where , order: [['fecha', 'DESC'], ['id', 'ASC']]        
+        where , order: [['fecha', 'DESC'], ['id', 'ASC']]       
      });
     res.json(envios);
   } catch (error) {
