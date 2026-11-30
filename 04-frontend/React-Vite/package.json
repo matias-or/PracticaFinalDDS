@@ -1,0 +1,20 @@
+{
+  "name": "proyecto-react-vire",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "axios": "^1.21.1",
+    "preact": "^11.2.0",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.10.6",
+    "vite": "^8.4.0"
+  }
+}
