@@ -2,6 +2,7 @@ import "./app.css";
 import { Link, Route, Routes } from "react-router-dom";
 
 import Menu from "./components/Menu.jsx";
+import ConsultarEnvios from "./components/ConsultarEnvios.jsx";
 
 export default function App() {
   return (
@@ -16,6 +17,7 @@ export default function App() {
         }
       />
       <Route path="/menu" element={<Menu />} />
+      <Route path="/envios" element={<ConsultarEnvios />} />
     </Routes>
   );
 }

@@ -194,3 +194,8 @@
     border-right-color: var(--border);
   }
 }
+
+.navbar {
+  display: flex;
+  gap: 10px;
+}
