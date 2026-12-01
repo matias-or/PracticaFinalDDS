@@ -19,15 +19,29 @@ export async function inicializarEnvios() {
       fecha: "18-12",
       dni: "2",
       direccion: "Buenos Aires",
-      estado: "empaquetado",
+      estado: "entregado",
       importe: "2700",
     },
     {
       fecha: "20-11",
       dni: "3",
       direccion: "Cordoba",
-      estado: "empaquetado",
+      estado: "pendiente",
       importe: "4000",
+    },
+    {
+      fecha: "15-11",
+      dni: "4",
+      direccion: "Buenos Aires",
+      estado: "entregado",
+      importe: "3000",
+    },
+    {
+      fecha: "10-11",
+      dni: "5",
+      direccion: "Cordoba",
+      estado: "pendiente",
+      importe: "5000",
     },
   ]);
 

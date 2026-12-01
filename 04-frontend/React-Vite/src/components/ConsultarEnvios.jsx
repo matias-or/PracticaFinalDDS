@@ -10,7 +10,7 @@ const ConsultarEnvios = () => {
   useEffect(() => {
     async function ConsultarEnvios() {
       let envios = await enviosService.getEnvios();
-      setEnvios(envios.data);
+      setEnvios(envios.data); // envios toma los envios existentes
     }
     ConsultarEnvios();
   }, []); // El array [] dice que se ejecuta solo al comienzo
@@ -26,9 +26,24 @@ const ConsultarEnvios = () => {
         <table>
           <thead>
             <tr>
-              <th></th>
+              <th>Id</th>
+              <th>Fecha</th>
+              <th>DNI</th>
+              <th>Dirección</th>
+              <th>Estado</th>
             </tr>
           </thead>
+          <tbody>
+            {envios.map((envios)=>(
+              <tr key={envios.id}>
+                <td>{envios.id}</td>
+                <td>{envios.fecha}</td>
+                <td>{envios.dni}</td>
+                <td>{envios.direccion}</td>
+                <td>{envios.estado}</td>
+              </tr>
+            ))}
+          </tbody>
         </table>
       ) : <p>Cargando...</p>}
     </>
